@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Payment</title>
+</head>
+<body>
+
+<h2 style="text-align:center;">Confirm Your Order</h2>
+
+<div style="max-width:600px; margin:auto;">
+
+    {% for item in items %}
+        <p><b>{{ item.product.name }}</b> — Qty: {{ item.quantity }} — ₹{{ item.total_price }}</p>
+    {% endfor %}
+
+    <hr>
+
+    <h3>Total Amount: ₹{{ total_amount }}</h3>
+
+    <form method="post" action="{% url 'confirm_all_payment' %}">
+        {% csrf_token %}
+        <button type="submit" class="btn" 
+                style="background:blue; color:white; padding:10px;">
+            Place Order
+        </button>
+    </form>
+
+</div>
+
+</body>
+</html>

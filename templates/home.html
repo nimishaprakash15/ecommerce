@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Home - Ecommerce</title>
+
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial;
+
+            /* Working Online Background Image */
+            background-image: url("https://tse2.mm.bing.net/th/id/OIP.dDPrmpgLy756K-G3IuJR4QHaEo?pid=Api&P=0&h=180");
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            background-attachment: fixed;
+        }
+
+        .navbar {
+            background: rgba(0, 0, 0, 0.7);
+            color: white;
+            padding: 15px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .navbar a {
+            color: white;
+            margin-right: 15px;
+            text-decoration: none;
+        }
+
+        .navbar a:hover { text-decoration: underline; }
+
+        .product-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+            padding: 20px;
+            justify-content: center;
+        }
+
+        .product-card {
+            width: 220px;
+            background: white;
+            padding: 15px;
+            border-radius: 8px;
+            text-align: center;
+            opacity: 0.95;
+        }
+
+        .product-card img {
+            width: 200px;
+            height: 200px;
+            object-fit: contain;
+        }
+
+        .btn { 
+            background: blue; 
+            color: white;
+            padding: 8px 12px;
+            border-radius: 4px;
+            text-decoration: none;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navbar -->
+    <div class="navbar">
+        <h1>Venus Cars!</h1>
+        <div>
+            <a href="{% url 'login' %}">Login</a>
+            <a href="{% url 'register' %}">Register</a>
+        </div>
+    </div>
+
+    <h2 style="text-align:center; margin-top:20px;">SHOP NOW!</h2>
+
+    <div class="product-grid">
+        {% for p in products %}
+        <div class="product-card">
+            {% if p.image %}
+                <img src="{{ p.image.url }}" alt="{{ p.name }}">
+            {% else %}
+                <img src="https://via.placeholder.com/200">
+            {% endif %}
+
+            <h3>{{ p.name }}</h3>
+            <p>₹{{ p.price }}</p>
+
+            <a href="{% url 'login' %}" class="btn">Add to Cart</a>
+        </div>
+        {% endfor %}
+    </div>
+
+</body>
+</html>

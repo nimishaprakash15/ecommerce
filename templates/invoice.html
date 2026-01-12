@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <style>
+        body { font-family: Arial, sans-serif; padding: 20px; }
+        h2 { text-align: center; }
+        .box {
+            border: 1px solid #333;
+            padding: 20px;
+            border-radius: 5px;
+        }
+        p { font-size: 14px; }
+    </style>
+</head>
+<body>
+
+<h2>INVOICE</h2>
+
+<div class="box">
+    <p><b>Customer:</b> {{ purchase.user.username }}</p>
+    <p><b>Email:</b> {{ purchase.user.email }}</p>
+    <hr>
+
+    {% if purchase.description %}
+        <p><b>Purchased Items:</b> {{ purchase.description }}</p>
+    {% else %}
+        <p><b>Product:</b> {{ purchase.product.name }}</p>
+        <p><b>Quantity:</b> {{ purchase.quantity }}</p>
+    {% endif %}
+
+    <p><b>Total Price:</b> ₹{{ purchase.total_price }}</p>
+    <p><b>Date:</b> {{ purchase.date|date:"d-m-Y" }}</p>
+</div>
+
+</body>
+</html>
+

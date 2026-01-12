@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <style>
+        body { font-family: Arial; padding: 20px; background: #f7f7f7; }
+        .box {
+            width: 420px;
+            margin: auto;
+            padding: 25px;
+            background: white;
+            border-radius: 8px;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+        }
+        .btn {
+            padding: 10px 16px;
+            background: blue;
+            color: white;
+            border-radius: 5px;
+            text-decoration: none;
+        }
+        .btn-green { background: green; }
+        .success-box {
+            margin-top: 20px;
+            background: #d4edda;
+            padding: 15px;
+            border-radius: 8px;
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+
+<div class="box">
+
+    {% if cart_item %}
+        <h2>Payment Summary</h2>
+
+        <p><b>Product:</b> {{ cart_item.product.name }}</p>
+        <p><b>Quantity:</b> {{ cart_item.quantity }}</p>
+        <p><b>Total Price:</b> ₹{{ cart_item.total_price }}</p>
+
+        {% if not success %}
+            <a href="{% url 'confirm_payment' cart_item.id %}" class="btn btn-green">
+                Place Order
+            </a>
+        {% endif %}
+    {% endif %}
+
+  {% if success %}
+    <div class="success-box">
+        <h3>Your Order Has Been Placed!</h3>
+
+        <a href="{% url 'download_invoice' purchase_id %}" class="btn">
+            Download Invoice
+        </a><br>
+
+        <br><br>
+        <a href="/dashboard/" class="btn" style="background: gray;">
+            Back 
+        </a>
+    </div>
+{% endif %}
+
+
+</div>
+
+</body>
+</html>
